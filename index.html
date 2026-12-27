@@ -1,9 +1,9 @@
 <!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Quant Lab · Interview workbook</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;background:#f3f5f8;color:#172945;font:15px/1.55 system-ui;max-width:1240px;padding:22px}header,nav,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #d5deea;padding-bottom:16px}strong{font-size:20px;letter-spacing:-.7px}small,.tag{font:bold 11px monospace;letter-spacing:1.4px;text-transform:uppercase;color:#536889}nav{margin:18px 0}button,select{font:inherit;font-size:14px;background:white;color:inherit;border:1px solid #ccd6e2;border-radius:9px;padding:8px 13px;cursor:pointer}button:hover,select:hover{border-color:#008779}.on,.primary{background:#143152;color:white}h1{font-size:clamp(26px,4vw,38px);letter-spacing:-1.3px;margin:8px 0}h2{font-size:19px;margin:0 0 10px}p{margin:6px 0 15px;color:#4b607b}.grid{display:grid;grid-template-columns:2fr 1fr;gap:16px;margin:18px 0}article,details{background:white;padding:20px;border:1px solid #dbe2ec;border-radius:15px;min-width:0}details{margin:10px 0}summary{cursor:pointer;font-weight:650}.dark{background:#0e213b;color:white}.dark p,.dark small{color:#afc5dc}svg{width:100%;display:block}svg text{font:14px monospace;fill:currentColor;text-anchor:middle}g[role]{cursor:pointer}g[role]:hover circle,g[role]:focus circle{stroke:white;stroke-width:4}input{accent-color:#008b7a;width:100%;margin:8px 0}label{display:block;margin:10px 0}output{float:right;color:#087767;font:bold 15px monospace}.math{background:#eef5fa;padding:12px;border-radius:8px;margin:12px 0;font:14px/1.7 monospace;overflow-wrap:anywhere;white-space:pre-line}.stats{display:flex;gap:20px;flex-wrap:wrap}.stats b{display:block;font: bold 21px monospace;color:#68edce}.sliders{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}section[hidden]{display:none}.tag{color:#087767}hr{border:0;border-top:1px solid #dde5ee;margin:16px 0}@media(max-width:820px){body{padding:12px}.grid,.sliders{grid-template-columns:1fr}.sliders{gap:0}article{padding:13px}nav{gap:5px}button{padding:7px 9px}}
-#chapterbar{background:#dae6f1;padding:10px;border-radius:12px}#chapter{flex:1;min-width:0;font-weight:600}#reader{grid-template-columns:1fr 1fr}#notes h2{font-size:26px;line-height:1.25;margin:10px 0}#notes .math{border-left:3px solid #168c83;font:18px/1.6 Georgia,serif}#notes h3{font-size:16px;margin-bottom:4px}#chart{color:#435a77}#answers{display:flex;flex-wrap:wrap;gap:8px}#answers>div{flex:1;border-radius:8px;background:#e6f7f4;padding:9px;color:#006a62;font-size:13px}#answers>div+div{background:#fff1e9;color:#a13c14}#answers b{display:block;font:600 18px monospace}#practice pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#102945;color:#c8ffed;padding:15px;border-radius:9px}#practice p{margin:12px 0 0}#practice summary{font-weight:500}#practice h2{margin-top:25px}#work input{cursor:pointer}#progress{letter-spacing:0}#notes hr{margin-top:22px}@media(max-width:870px){#reader{grid-template-columns:1fr}#progress{width:100%}#chapter{width:50%}}.say{border-left:4px solid #008579;background:#f8fffd;margin:14px 0}.say p:last-child{margin-bottom:0}#regularization table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}#regularization :is(th,td){padding:10px;border-bottom:1px solid #dae3eb}#regularization th:first-child{text-align:left}.rgpicked{background:#e0f7ef}#regularization :is(article,details){margin:10px 0}#regularization select{max-width:100%}#regularization pre{overflow:auto;padding:15px;background:#0e213b;color:#dbfff7;border-radius:10px}#regularization li{margin:10px 0}#regularization .math{font-size:15px}#rgderiv summary{margin-bottom:9px}#rgmenu{gap:6px}#rgmenu button{flex:auto}@media(max-width:950px){#regularization .grid{grid-template-columns:1fr}}@media(max-width:580px){nav button{flex:auto}} </style>
+#chapterbar{background:#dae6f1;padding:10px;border-radius:12px}#chapter{flex:1;min-width:0;font-weight:600}#reader{grid-template-columns:1fr 1fr}#notes h2{font-size:26px;line-height:1.25;margin:10px 0}#notes .math{border-left:3px solid #168c83;font:18px/1.6 Georgia,serif}#notes h3{font-size:16px;margin-bottom:4px}#chart{color:#435a77}#answers{display:flex;flex-wrap:wrap;gap:8px}#answers>div{flex:1;border-radius:8px;background:#e6f7f4;padding:9px;color:#006a62;font-size:13px}#answers>div+div{background:#fff1e9;color:#a13c14}#answers b{display:block;font:600 18px monospace}#practice pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#102945;color:#c8ffed;padding:15px;border-radius:9px}#practice p{margin:12px 0 0}#practice summary{font-weight:500}#practice h2{margin-top:25px}#work input{cursor:pointer}#progress{letter-spacing:0}#notes hr{margin-top:22px}@media(max-width:870px){#reader{grid-template-columns:1fr}#progress{width:100%}#chapter{width:50%}}.say{border-left:4px solid #008579;background:#f8fffd;margin:14px 0}.say p:last-child{margin-bottom:0}#regularization table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}#regularization :is(th,td){padding:10px;border-bottom:1px solid #dae3eb}#regularization th:first-child{text-align:left}.rgpicked{background:#e0f7ef}#regularization :is(article,details){margin:10px 0}#regularization select{max-width:100%}#regularization pre{overflow:auto;padding:15px;background:#0e213b;color:#dbfff7;border-radius:10px}#regularization li{margin:10px 0}#regularization .math{font-size:15px}#rgderiv summary{margin-bottom:9px}#rgmenu{gap:6px}#rgmenu button{flex:auto}@media(max-width:950px){#regularization .grid{grid-template-columns:1fr}}@media(max-width:580px){nav button{flex:auto}} #trees article{margin:12px 0}#trees .grid article{margin:0}#trees summary{margin-bottom:10px}#trees select{max-width:100%}#trees pre{background:#102945;color:#c8ffed;padding:14px;overflow:auto;border-radius:8px}#trees button:disabled{opacity:.45;cursor:default}#trnav button{flex:auto}#trees .math{font-size:15px}@media(max-width:950px){#trees .grid{grid-template-columns:1fr}}@media(max-width:550px){#trdiagram{overflow:auto}#trdiagram svg{min-width:520px}} </style>
 <header><strong>◈ &nbsp; Quant Lab</strong><small>Quantitative research &nbsp; / &nbsp; HFT + MFT</small></header>
-<nav><button class=on>Linear regression</button><button>Ridge, Lasso &amp; Elastic Net</button><button>NN</button><button>CNN</button><button>RNN</button><button>Interview deck</button></nav>
+<nav><button class=on>Linear regression</button><button>Ridge, Lasso &amp; Elastic Net</button><button>Trees &amp; LightGBM</button><button>NN</button><button>CNN</button><button>RNN</button><button>Interview deck</button></nav>
 <section><div class=tag>01 &nbsp; / &nbsp; Session 1 · 19 lessons</div><h1>Linear regression</h1><article class="say"><div class=tag>How to explain it · 20 seconds</div><p>Linear regression learns how much weight to give each input, then adds up the weighted inputs and a baseline. For example, it can combine order flow and recent price moves into a return forecast.</p></article>
 <p>Work through a derivation, change an assumption, then explain the result aloud. All experiments use synthetic data or theoretical curves.</p>
 <details id="session-review"><summary>Session 1 review · 25 questions + 5 mock prompts</summary><p>Answer aloud, then open each question to compare your reasoning.</p><details><summary>Q1 · Why use MSE instead of MAE for return prediction?</summary><p>Squared loss targets the conditional mean, useful for expected PnL. Absolute loss targets a median. With many zero ticks, the median can be zero even when expected return is positive.</p></details>
@@ -119,7 +119,89 @@ double predict(const std::array&lt;double,N&gt;&amp; x,
 }</pre><p>Inputs must match training feature order and transformations. All three models use the same dot product. Lasso saves feature computation only when unused features and their dependencies can actually be skipped.</p></details></article></div>
 <div class=rgpanel hidden><p>Answer aloud before revealing the reasoning. These are original practice questions.</p><div id=rgquestions></div></div>
 </section>
-<section hidden><div class=tag>03 &nbsp; / &nbsp; Multilayer perceptron</div><h1>NN · Inside a 5-second forecast</h1><article class="say"><div class=tag>How to explain it · 20 seconds</div><p>A neural network learns in layers. Each neuron combines inputs and applies a simple rule. Later layers combine those results, so the same buying pressure can mean different things in a deep or thin market.</p></article>
+<section hidden id="trees">
+<div class=tag>03 &nbsp; / &nbsp; Session 3 · Tree models</div>
+<h1>Trees &amp; LightGBM</h1>
+<article class=say><div class=tag>How to explain it · 20 seconds</div>
+<p><b>Decision tree.</b> Ask a series of yes-or-no questions. For example, is buying pressure high, and is the book thin? Predict the average return of similar past observations in the final group.</p>
+<p><b>Random forest.</b> Train many different trees on resampled data, giving each split a random subset of features to consider. Average their forecasts so one noisy tree has less influence.</p>
+<p><b>Gradient boosting.</b> Start with a simple forecast. Each new tree learns where the current forecast makes mistakes and adds a small correction.</p>
+<p><b>LightGBM (LGBM).</b> It groups feature values into bins to search for splits efficiently. At each step it grows the leaf where the best available split improves the training objective the most.</p></article>
+<article class=row id=trnav><button class=primary>Decision tree</button><button>LightGBM lab</button><button>Derivations</button><button>HFT &amp; MFT</button><button>Interview · 20</button></article>
+<div class=trpanel>
+<div class=grid><article><h2>Where should the tree split?</h2><p>Each dot is a synthetic five-second return in basis points. Move the cut between observations. The horizontal lines show what each leaf predicts.</p>
+<div id=trscatter></div><div id=trsummary class=math></div></article>
+<article><h2>One split, two leaves</h2><div id=trcut></div><div class=row><button class=primary id=trbest>Find best split</button><button id=trshock>Add a shock</button></div><div id=trstump></div><p>Try adding a shock, then refit. A single extreme print can attract a split. Minimum leaf sizes help prevent tiny groups.</p></article></div>
+<article><h2>From one tree to a forest</h2><p>For T trees with equal error variance σ² and common pairwise error correlation ρ, the variance of their average is σ²[ρ + (1 − ρ)/T]. Expand the variance of the sum into T variances and T(T − 1) ordered covariances, then divide by T².</p><div class=sliders id=trforest></div><div id=trvar class=math></div><p>Adding more similar trees has diminishing returns. Feature subsampling can lower correlation, but weaker individual trees may increase bias.</p></article>
+</div>
+<div class=trpanel hidden>
+<article><h2>Follow one forecast through the ensemble</h2><p>This browser simulation fits small best-first regression trees to synthetic data using squared error, fixed bins and L2 regularization. It illustrates LightGBM’s training logic. The actual LightGBM library is used in the Python example.</p>
+<div class=row><select id=trmarket aria-label="Trading horizon"><option>HFT · 5 seconds</option><option>MFT · 15 minutes</option></select><button id=trback>Previous tree</button><button id=trforward class=primary>Next tree</button><button id=trreset>Reset lab</button></div>
+<div class=sliders id=trparams></div></article>
+<div class=grid><article><h2 id=trtitle></h2><div id=trdiagram></div><p>Follow the green path. Left means yes (≤), right means no. The number on each split gives its growth order. Leaf corrections include the learning rate.</p><div id=trpath class=math></div></article>
+<article><h2>Probe a new observation</h2><div id=trprobe></div><div id=trpred class=math></div><p>Move the observation while keeping the model fixed. The prediction changes only when it crosses a threshold in at least one tree.</p></article></div>
+<article><h2>How does the next leaf get chosen?</h2><p>Each row shows the best feasible candidate per open leaf before the next split. The winning leaf is bold. Gain is the reduction in regularized half-squared loss before shrinkage.</p><div id=trchoices></div>
+<details><summary>Recalculate the first split by hand</summary><div id=trgain class=math></div></details></article>
+<article><h2>When should training stop?</h2><div id=trcurve></div><div id=trloss class=math></div><p>Green tracks 96 training rows. Orange tracks 48 later rows with a weaker signal. The lab always fits 30 rounds for comparison. The vertical line marks the selected ensemble size. Use the validation minimum to choose a candidate, then evaluate once on separate test data.</p></article>
+</div>
+<div class=trpanel hidden id=trmath></div>
+<div class=trpanel hidden id=trcases>
+<article><div class=tag>HFT · one forecast per second</div><h2>Does liquidity change the effect of OFI?</h2>
+<p>Predict the five-second log mid-price change in basis points starting at estimated order arrival. Compute order flow imbalance (OFI), displayed depth, spread, signed volume and replenishment from messages available at decision time. Compare Ridge, Ridge with OFI × inverse depth, and shallow boosted trees.</p>
+<div class=math>Example rule: OFI &gt; 0.4 and depth ≤ 0.3 → stronger upward forecast.
+OFI &gt; 0.4 and depth &gt; 0.3 → weaker forecast.</div>
+<p>Check whether the added value comes from nonlinear effects or simple normalization. Replay at measured median and tail latency. Report prediction decay, fill-conditioned markouts and net PnL after fees and impact. Repeated threshold crossings can cause rapid position changes. Test a cost-aware no-trade band.</p></article>
+<article><div class=tag>MFT · one forecast per minute</div><h2>When does momentum continue?</h2><p>Predict a 15-minute futures return from trailing momentum, volume, volatility, spread and changes in open interest. Use only values published by the decision time. Separate contract rolls and session breaks. Compare a pooled model with per-instrument baselines on identical calendar folds.</p>
+<p>For both horizons, discard training rows whose label ends at or after validation starts. Select tree count on the next chronological block. Use multiple folds to tune parameters and reserve the final dates. Measure daily IC, MSE, turnover, drawdown and net performance by regime. Use contiguous time blocks for uncertainty.</p></article>
+<article><h2>What to tune first</h2><p>These are starting experiments for noisy returns, not optimal settings.</p>
+<div class=math>num_leaves  7, 15, 31    ·    max_depth  3, 5, 7
+learning_rate  0.02, 0.05, 0.1    ·    early stopping
+max_bin  31, 63, 255    ·    feature_fraction  0.7, 1.0
+lambda_l1 / lambda_l2    ·    min_gain_to_split</div>
+<p>Choose min_data_in_leaf relative to sample size and dependence. Thousands of overlapping rows may cover only one episode. Limit depth as well as leaf count for predictable inference. Set bagging_freq above zero to activate ordinary row bagging with bagging_fraction below one.</p>
+<details><summary>Python · fit LightGBM on a purged chronological fold</summary><pre>import lightgbm as lgb
+import numpy as np
+
+def train_fold(X, y, decision, label_end, start, stop):
+    # NumPy arrays. All features available by decision time.
+    tr = (decision &lt; start) &amp; (label_end &lt; start)
+    va = (decision &gt;= start) &amp; (label_end &lt; stop)
+    if not tr.any() or not va.any():
+        raise ValueError("Empty fold")
+    train = lgb.Dataset(X[tr], label=y[tr])
+    valid = lgb.Dataset(X[va], label=y[va], reference=train)
+    params = dict(objective="regression", metric="l2",
+        learning_rate=0.05, num_leaves=15, max_depth=5,
+        min_data_in_leaf=max(20, int(tr.sum()*0.005)),
+        max_bin=63, lambda_l2=5.0, feature_fraction=0.8,
+        bagging_fraction=0.8, bagging_freq=1, seed=17)
+    model = lgb.train(params, train, num_boost_round=1000,
+        valid_sets=[valid], callbacks=[lgb.early_stopping(40)])
+    pred = model.predict(X[va], num_iteration=model.best_iteration)
+    model.save_model("flow.txt", num_iteration=model.best_iteration)
+    return model, np.mean((pred-y[va])**2)</pre><p>The returned MSE is a validation metric. Keep the test block separate. Construct a fresh training dataset when changing binning parameters.</p></details>
+<details><summary>C++17 · score one numeric tree with missing values</summary><pre>#include &lt;cmath&gt;
+#include &lt;vector&gt;
+struct Node {
+    int feature, left, right;  // negative feature means leaf
+    double cut, value;
+    bool missing_left;
+};
+
+double score(const std::vector&lt;Node&gt;&amp; tree,
+             const std::vector&lt;double&gt;&amp; x) {
+    int i = 0;
+    for (;;) {
+        const auto&amp; n = tree.at(i);
+        if (n.feature &lt; 0) return n.value;
+        double v = x.at(n.feature);
+        bool left = std::isnan(v) ? n.missing_left : v &lt;= n.cut;
+        i = left ? n.left : n.right;
+    }
+}</pre><p>This example assumes a valid tree, numeric ≤ splits and NaN missing values. For native LightGBM artifacts use its prediction API or a validated converter. Verify missing semantics, feature order, categorical handling, initial prediction and whether shrinkage is already included. Test equality at thresholds and compare batch-one latency on the target CPU.</p></details>
+<p>Reference material · <a href="https://lightgbm.readthedocs.io/en/latest/Features.html">LightGBM features</a> · <a href="https://lightgbm.readthedocs.io/en/latest/Parameters-Tuning.html">Parameter tuning</a></p></article></div>
+<div class=trpanel hidden id=trqa></div></section>
+<section hidden><div class=tag>04 &nbsp; / &nbsp; Multilayer perceptron</div><h1>NN · Inside a 5-second forecast</h1><article class="say"><div class=tag>How to explain it · 20 seconds</div><p>A neural network learns in layers. Each neuron combines inputs and applies a simple rule. Later layers combine those results, so the same buying pressure can mean different things in a deep or thin market.</p></article>
 <p>Move the market inputs, select a neuron, then take a gradient step. All values are synthetic. Returns are in basis points.</p>
 <article><div class=sliders id=inputs></div><div class=row><select id=act aria-label=Activation><option>tanh</option><option>ReLU</option><option>Sigmoid</option><option>Linear</option></select><button onclick="preset([1.4,1.1,.6])">Buy pressure</button><button onclick="preset([-1.3,-.9,-1])">Sell pressure</button><button onclick="resetAll()">Reset lab</button></div></article>
 <div class=grid><article class=dark><div class=stats id=stats></div>
@@ -136,10 +218,10 @@ L = ½(ŷ − y)²
 ∂L/∂wⱼᵢ = δ vⱼ φ′(zⱼ) xᵢ
 ∂L/∂bⱼ = δ vⱼ φ′(zⱼ)
 θ ← θ − η ∂L/∂θ</div>Try ReLU and move a hidden bias until z is negative. Its incoming gradient vanishes for this example. Switch to tanh and observe how saturation reduces the gradient. With Linear, the two layers collapse to a single affine map.</details></section>
-<section hidden><div class=tag>04 &nbsp; / &nbsp; Convolutional neural network</div><h1>CNN · Spot a local pattern</h1><article class="say"><div class=tag>How to explain it · 20 seconds</div><p>A CNN slides the same small filter across the data. It can recognize a pattern, like three bursts of buying, wherever it appears. Training teaches it which patterns matter.</p></article><article><h2>One causal filter</h2><p>Move through eight trades. The green window marks the three inputs available to the filter. Missing history is filled with zeros. Adjust the newest weight to see how much the latest event matters.</p><svg viewBox="0 0 700 220" id="convPic"></svg><div id="convSl"></div><div class=math id="convResult"></div><p>This is one convolution before activation. A full CNN learns many filters and can stack them to recognize longer patterns.</p></article></section>
-<section hidden><div class=tag>05 &nbsp; / &nbsp; Recurrent neural network</div><h1>RNN · Remember earlier trades</h1><article class="say"><div class=tag>How to explain it · 20 seconds</div><p>An RNN reads one event at a time. It updates a small memory using the new event and what it remembers. That lets earlier trades influence the current forecast.</p></article><p>Compare a causal CNN filter and a recurrent neuron on the same eight signed flow observations. Select a time step to inspect its history.</p><article><svg id=seq viewBox="0 0 700 210"></svg><div id=sc></div><div class=math id=calc></div><p>The CNN uses a three-event window with zero padding. The RNN carries a hidden state from the beginning. Increase the recurrent weight and compare the influence of earlier events.</p></article>
+<section hidden><div class=tag>05 &nbsp; / &nbsp; Convolutional neural network</div><h1>CNN · Spot a local pattern</h1><article class="say"><div class=tag>How to explain it · 20 seconds</div><p>A CNN slides the same small filter across the data. It can recognize a pattern, like three bursts of buying, wherever it appears. Training teaches it which patterns matter.</p></article><article><h2>One causal filter</h2><p>Move through eight trades. The green window marks the three inputs available to the filter. Missing history is filled with zeros. Adjust the newest weight to see how much the latest event matters.</p><svg viewBox="0 0 700 220" id="convPic"></svg><div id="convSl"></div><div class=math id="convResult"></div><p>This is one convolution before activation. A full CNN learns many filters and can stack them to recognize longer patterns.</p></article></section>
+<section hidden><div class=tag>06 &nbsp; / &nbsp; Recurrent neural network</div><h1>RNN · Remember earlier trades</h1><article class="say"><div class=tag>How to explain it · 20 seconds</div><p>An RNN reads one event at a time. It updates a small memory using the new event and what it remembers. That lets earlier trades influence the current forecast.</p></article><p>Compare a causal CNN filter and a recurrent neuron on the same eight signed flow observations. Select a time step to inspect its history.</p><article><svg id=seq viewBox="0 0 700 210"></svg><div id=sc></div><div class=math id=calc></div><p>The CNN uses a three-event window with zero padding. The RNN carries a hidden state from the beginning. Increase the recurrent weight and compare the influence of earlier events.</p></article>
 <details open><summary>From a CNN to a CNN + GRU order book model</summary><p>Start with 100 snapshots × 10 levels × 4 channels (bid and ask relative prices and sizes). Apply shared spatial filters across neighboring levels at each time. Feed the resulting snapshot embeddings to a GRU in chronological order, then project the last state to 1s, 5s and 30s forecasts.</p><div class=math>hₜ = (1 − uₜ) hₜ₋₁ + uₜ h̃ₜ</div>A GRU is an RNN that learns how much old information to keep and how much new information to use. Here u is a learned update fraction. Compare with a fixed EMA. A GRU can learn different update speeds when liquidity disappears. Test against a bank of EMAs using identical timestamps and latency assumptions.</details></section>
-<section hidden><div class=tag>06 &nbsp; / &nbsp; Mock interview</div><h1>Defend your model</h1><p>Answer aloud first. Mark each card for another pass or move it to mastered. Progress lasts for this page session.</p><article id=deck></article></section>
+<section hidden><div class=tag>07 &nbsp; / &nbsp; Mock interview</div><h1>Defend your model</h1><p>Answer aloud first. Mark each card for another pass or move it to mastered. Progress lasts for this page session.</p><article id=deck></article></section>
 <script>
 const $=s=>document.getElementById(s),f=x=>x.toFixed(3),sum=a=>a.reduce((s,v)=>s+v,0),dot=(a,b)=>sum(a.map((v,i)=>v*b[i])),txt=(x,y,t)=>'<text x="'+x+'" y="'+y+'">'+t+'</text>';
 document.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>{document.querySelectorAll('section').forEach((s,j)=>s.hidden=i!==j);document.querySelector('.on').classList.remove('on');b.classList.add('on')})
@@ -857,5 +939,107 @@ $('convPic').innerHTML=z;let a=flow[at],b=flow[at-1]||0,c=flow[at-2]||0;
 $('convResult').textContent='At t'+(at+1)+'   '+k+' × '+a+' + 0.3 × '+b+' + 0.1 × '+c+' = '+f(k*a+.3*b+.1*c)
 }
 slider('convSl','Time step',7,1,8,1,v=>{at=v-1;showConv()});slider('convSl','Newest weight',k,-1,1,.05,v=>{k=v;showConv()});showConv()
+})();
+</script><script>
+(()=>{
+const d=id=>document.getElementById(id), F=x=>Number(x).toFixed(3),A=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)),total=(arr,fn)=>arr.reduce((v,x)=>v+fn(x),0),mean=a=>total(a,v=>v)/a.length;
+const green='#007e70',orange='#bc4a21',blue='#25486e',gray='#c5d2e0';
+const stroke=(x,y,u,v,c=gray,w=1)=>'<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+c+'" stroke-width="'+w+'"/>',circle=(x,y,c)=>'<circle cx="'+x+'" cy="'+y+'" r="5" fill="'+c+'"/>',svg=(s,h,label,w=590)=>'<svg role="img" aria-label="'+label+'" viewBox="0 0 '+w+' '+h+'">'+s+'</svg>';
+const math="01 · Why predict a leaf mean?\nFix a region R. Under squared error, a leaf predicts one constant w for all n observations in R.\n=L(w) = ½ Σᵢ∈R (yᵢ − w)²\n=L′(w) = nw − Σyᵢ = 0   ⇒   w = Σyᵢ / n\nThe second derivative is n > 0. The minimizing constant is the mean. With absolute loss a median minimizes the objective instead.\n#\n02 · Derive the best CART split\nLet S be the sum of targets and Q the sum of their squares. Substitute the optimal leaf mean into the unhalved sum of squared errors.\n=SSE = Q − 2(S/n)S + n(S/n)² = Q − S²/n\nA split partitions the observations, so Q for the parent equals the sum of the two child Q values. Cancel those terms.\n=ΔSSE = Sₗ²/nₗ + Sᵣ²/nᵣ − (Sₗ + Sᵣ)²/(nₗ + nᵣ)\n=ΔSSE = nₗnᵣ/(nₗ + nᵣ) × (ȳₗ − ȳᵣ)²\nA useful split separates means while retaining enough observations on both sides. The first lab uses full SSE. The boosting lab uses half SSE.\n#\n03 · Gradient boosting as a sequence of corrections\nStart with the best constant F₀, the sample mean for squared loss. At observation i expand loss for a small change δ to the current forecast.\n=ℓ(yᵢ,Fᵢ + δ) ≈ ℓ(yᵢ,Fᵢ) + gᵢδ,   gᵢ = ∂ℓ/∂Fᵢ\nThe direction of steepest decrease in prediction space is −g. Fit a tree that approximates these values and shrink its contribution by η.\n=Fₘ(x) = Fₘ₋₁(x) + η fₘ(x)\nFor half squared loss, −gᵢ = yᵢ − Fᵢ. A tree estimating residual means implements the unregularized squared-loss step. Other losses can have different pseudo-residuals.\n#\n04 · Newton leaf weights with L1 and L2\nKeep the second derivative hᵢ = ∂²ℓ/∂Fᵢ² in the Taylor expansion. In a leaf all changes equal w. Sum over its rows and drop constants.\n=G = Σgᵢ,   H = Σhᵢ\n=J(w) = Gw + ½(H + λ₂)w² + λ₁|w|\nFor positive w, set G + (H + λ₂)w + λ₁ = 0. For negative w, the last sign flips. At zero the L1 subgradient covers [−λ₁, λ₁].\n=S(G,λ₁) = sign(G) max(|G| − λ₁,0)\n=w* = −S(G,λ₁)/(H + λ₂)\nAssume H + λ₂ > 0. The lab sets λ₁ = 0 and hᵢ = 1. If G = −6, H = 4 and λ₂ = 2, the optimal correction is 1 bp. At η = .1 the forecast rises by .1 bp.\n#\n05 · Split gain and leaf-wise growth\nSubstituting the optimal leaf weight into J yields the minimized value −½S(G,λ₁)²/(H + λ₂). Define its positive magnitude as V.\n=Gain = V(left) + V(right) − V(parent)\nWith λ₁ = 0 and child (G,H) pairs (−6,4) and (2,4), take λ₂ = 2. The parent has (−4,8).\n=Gain = ½[36/6 + 4/6 − 16/10] ≈ 2.5333\nEvaluate feasible splits for each open leaf. Expand the leaf with the highest positive improvement. Repeat until no acceptable gain remains or the leaf budget is exhausted. The lab uses a half-loss convention. Library gain displays may use a different constant factor.\n#\n06 · Histogram split search\nQuantize a feature into B ordered bins using training data. Accumulate gradient sum, Hessian sum and row count in each bin. For a boundary after bin k, prefix sums give the left statistics.\n=Gₗ(k) = Σᵦ≤ₖ Gᵦ,   Gᵣ(k) = Gparent − Gₗ(k)\nRepeat for H and counts. Test up to B − 1 boundaries. Building one histogram takes work proportional to the rows in that leaf. Scanning its bins takes O(B). Once a parent and one child histogram are known, subtract to recover the other child.\nFewer bins reduce work but may merge economically important thresholds. The lab uses fixed training-independent boundaries for transparency. Real LightGBM uses data-dependent bin construction.\n#\n07 · Classification versus expected return\nFor a binary upward-move target y and raw margin F, use p = 1/(1 + exp(−F)). Rewrite binary cross-entropy in terms of the margin.\n=ℓ = log(1 + exp(F)) − yF\n=g = p − y,   h = p(1 − p)\nThe same leaf formula now uses probability errors and varying curvature. Small Hessian sums make unconstrained Newton steps unstable. Minimum Hessian and L2 controls can help.\nAn up probability of .6 with +1 bp on wins and −2 bp on losses gives .6 × 1 − .4 × 2 = −.2 bp before costs. Directional probability alone cannot establish positive expected return.\n#\n08 · How LightGBM reduces work\nGOSS keeps high absolute-gradient observations and samples lower-gradient ones. Suppose the large-gradient group contains fraction a of all rows and you sample b times the total row count from the rest. A small-gradient row has inclusion probability b/(1−a).\n=Inverse probability weight = (1−a)/b\nThis compensates for undersampling in aggregated statistics. It does not make every nonlinear gain estimate unbiased. GOSS is optional. In noisy markets high gradients can reflect jumps or bad prints.\nExclusive feature bundling packs sparse features that rarely take nonzero values together into fewer columns using distinct bin ranges. Dense, correlated OFI windows usually offer less opportunity than mutually exclusive indicators.",qa="What does a regression tree learn?|It partitions the feature space with threshold rules and predicts a constant in each leaf. The squared-loss constant is the mean.\nWhy can a tree capture OFI × depth?|It can first split on depth, then learn different OFI thresholds in the two branches. Compare with a linear baseline containing an explicit interaction.\nHow do you select the best split?|For each allowed boundary calculate parent SSE minus the sum of child SSEs. Choose the largest improvement subject to leaf constraints.\nWhy can one outlier dominate a split?|Squared errors give large deviations disproportionate influence. Check data integrity, minimum leaf sizes and robust objectives.\nWhat separates bagging from boosting?|Bagging averages separately trained predictors. Boosting trains each new predictor against the current ensemble’s loss gradients.\nWhat does the first tree predict?|In the lab it corrects deviations from the sample mean. Initialization depends on the objective and model settings.\nWhy is fitting residuals only a special case?|The negative gradient equals the ordinary residual for half squared error. Other losses use different gradients, and Newton updates also use curvature.\nDerive a regularized leaf output.|Sum gradients and Hessians within the leaf. Differentiating Gw + (H + λ₂)w²/2 gives −G/(H + λ₂). L1 soft-thresholds G.\nHow does leaf-wise differ from level-wise growth?|Best-first growth expands the eligible leaf with the greatest available gain. It can repeatedly deepen one branch, so leaf count alone does not cap path length tightly.\nHow deep can a binary tree with eight leaves be?|A balanced tree needs three splits along each path. A maximally skewed full binary tree can have a seven-split path.\nWhat does max_bin trade off?|Fewer bins reduce memory and split candidates. Coarse thresholds can conceal microstructure effects. Rebuild the training dataset when comparing bin settings.\nDoes a decision tree need standardization?|Exact order-based splits preserve partitions under strictly increasing transformations on training data. Binning, floating-point precision and unseen values can still affect implementation details.\nHow should missing exchange updates be represented?|Distinguish missing from genuine zero activity. Encode staleness explicitly and replay missing-value routing against the training pipeline.\nWhy can gain importance mislead?|Correlated substitutes compete for splits and features with more thresholds have more opportunities. Use held-out grouped ablations and respect time dependence.\nDoes a SHAP contribution prove causality?|No. It attributes a model prediction under a reference distribution. Correlated inputs and background choices affect the interpretation.\nHow would you diagnose a large train–validation gap?|Audit label timing and feature availability, compare shallower trees, increase minimum leaf support and inspect score stability across regimes.\nHow would you reduce inference latency?|Measure batch-one end-to-end latency, reduce tree count and depth, remove expensive unused features and test compact node layouts. Check prediction parity and tail latency.\nCan higher IC produce lower net PnL?|Yes. Discontinuous predictions can increase turnover. Signal may also concentrate in periods with wider spreads, adverse selection or poor fill rates.\nHow do you select the number of trees?|Use early stopping on purged chronological validation blocks, compare best iterations across folds and evaluate the frozen process once on untouched data.\nWhen would you keep Ridge over LightGBM?|When the gain from nonlinear interactions is unstable, too small after costs or too slow to capture. Compare common data, latency and execution assumptions.";
+d('trmath').innerHTML=math.split('\n#\n').map((s,i)=>{let [h,...r]=s.split('\n');return '<details '+(i?'':'open')+'><summary>'+h+'</summary>'+r.map(x=>x.startsWith('=')?'<div class=math>'+x.slice(1)+'</div>':'<p>'+x+'</p>').join('')+'</details>'}).join('');
+d('trqa').innerHTML='<p>Answer aloud, then open the question to check your reasoning.</p>'+qa.split('\n').map((s,i)=>{let [q,a]=s.split('|');return '<details><summary>Q'+(i+1)+' · '+q+'</summary><p>'+a+'</p></details>'}).join('');
+let tabs=[...d('trnav').children];tabs.forEach((b,i)=>b.onclick=()=>{tabs.forEach((el,j)=>el.classList.toggle('primary',i===j));d('trees').querySelectorAll('.trpanel').forEach((el,j)=>el.hidden=i!==j)});
+let cut=6,shock=false,T=30,rho=.5;
+function stump(best=false){
+ const y=[-1.2,-.6,-1,-.3,-.7,.1,-.2,.2,1.2,.8,1.5,shock?-5:1.1],avg=mean(y),sse=z=>{let m=mean(z);return total(z,v=>(v-m)**2)},loss=k=>sse(y.slice(0,k))+sse(y.slice(k)),opt=A(11,i=>i+1).reduce((v,i)=>loss(i)<loss(v)?i:v),X=i=>64+45*i,lo=shock?-5.5:-1.7,Y=v=>20+(2-v)*213/(2-lo);
+ if(best){cut=opt;cutControl.value=opt;cutControl.previousElementSibling.value=F(opt)}
+ let L=mean(y.slice(0,cut)),R=mean(y.slice(cut)),B=X(cut-.5),s=stroke(40,Y(0),580,Y(0))+stroke(B,10,B,239,blue,2)+txt(B,255,'cut '+((cut-6)/5).toFixed(1))+txt(310,282,'Order flow imbalance');
+ for(let j=Math.ceil(lo);j<=2;j++)s+=txt(21,Y(j)+4,j);
+ y.forEach((v,i)=>{let l=i<cut;s+=stroke(X(i),Y(v),X(i),Y(l?L:R),gray,2)+circle(X(i),Y(v),l?green:orange)});
+ s+=stroke(41,Y(L),B,Y(L),green,3)+stroke(B,Y(R),580,Y(R),orange,3);
+ d('trscatter').innerHTML=svg(s,298,'Regression stump on synthetic OFI');
+ d('trsummary').textContent='Parent SSE '+F(sse(y))+'   →   child SSE '+F(loss(cut))+'\nGain '+F(sse(y)-loss(cut))+' bp²   ·   '+(cut===opt?'Best available split':'Best gain '+F(sse(y)-loss(opt)));
+ d('trstump').innerHTML=svg(stroke(150,38,76,90,green,2)+stroke(150,38,224,90,orange,2)+txt(150,28,'OFI ≤ '+((cut-6)/5).toFixed(1)+'?')+txt(74,108,'Yes · '+cut+' rows')+txt(224,108,'No · '+(12-cut)+' rows')+txt(74,133,F(L)+' bp')+txt(224,133,F(R)+' bp'),148,'Two predicted leaf averages',300)
+}
+const cutControl=slider('trcut','Rows to the left',cut,1,11,1,v=>{cut=v;stump()});
+d('trbest').onclick=()=>stump(true);d('trshock').onclick=()=>{shock=!shock;d('trshock').textContent=shock?'Remove shock':'Add a shock';stump()};stump();
+function forest(){d('trvar').textContent='Variance relative to one tree: '+F(rho+(1-rho)/T)+'   ·   Limit as tree count grows: '+F(rho)}
+slider('trforest','Trees',T,1,200,1,v=>{T=v;forest()});slider('trforest','Error correlation',rho,0,1,.01,v=>{rho=v;forest()});forest();
+let m,eta,limit,minN,l2,bins,round,x,names,models,base,train,valid;
+function dataset(m){
+ let seed=314159,rand=()=>((seed=seed*16807%2147483647)/2147483647);
+ return A(144,i=>{let a=2*rand()-1,b=rand(),noise=rand()+rand()+rand()-1.5,signal=Math.sign(a)*(Math.abs(a)>.28?1:.12)*(m?(b>.57?6:1.5):(b<.42?1.55:.35));return {x:[a,b],y:signal*(i<96?1:.62)+noise*(m?5:1.25)}})
+}
+function build(rows,res,cap,min,reg,B){
+ const make=(ids,id)=>{let G=total(ids,i=>-res[i]),N=ids.length;return {ids,id,G,N,w:-G/(N+reg),v:G*G/(2*(N+reg))}};
+ function candidate(node){
+ let best=null;
+ for(let j=0;j<2;j++)for(let k=1;k<B;k++){
+ let cut=j?k/B:2*k/B-1,L=[],R=[];
+ for(let i of node.ids)(rows[i].x[j]<=cut?L:R).push(i);
+ if(Math.min(L.length,R.length)<min)continue;
+ let left=make(L,node.id+'L'),right=make(R,node.id+'R'),gain=left.v+right.v-node.v;
+ if(!best||gain>best.gain)best={node,left,right,j,cut,gain}
+ }
+ return best
+ }
+ let root=make(A(rows.length,i=>i),''),leaves=[root],trace=[];
+ while(leaves.length<cap){
+ let options=leaves.map(candidate).filter(Boolean).sort((a,b)=>b.gain-a.gain);
+ if(!options.length||options[0].gain<=1e-10)break;
+ trace.push(options);let {node,left,right,j,cut}=options[0];Object.assign(node,{left,right,j,cut,order:trace.length});leaves.splice(leaves.indexOf(node),1,left,right)
+ }
+ return {root,leaves,trace}
+}
+function route(tree,v){let p=tree.root;while(p.left)p=v[p.j]<=p.cut?p.left:p.right;return p}
+function fitTrees(){
+ let data=dataset(m);train=data.slice(0,96);valid=data.slice(96);base=mean(train.map(r=>r.y));let pred=data.map(()=>base);
+
+ const errors=()=>[0,96].map((start,j)=>mean(data.slice(start,j?144:96).map((v,i)=>(v.y-pred[i+start])**2)));
+ models=[{err:errors()}];
+ for(let k=1;k<=30;k++){let tree=build(train,train.map((v,i)=>v.y-pred[i]),limit,minN,l2,bins);data.forEach((r,i)=>pred[i]+=eta*route(tree,r.x).w);tree.err=errors();models.push(tree)}
+ draw()
+}
+function draw(){
+ const tree=models[round],leaf=route(tree,x),weights=models.slice(1,round+1).map(t=>eta*route(t,x).w),before=base+total(weights.slice(0,-1),v=>v),delta=eta*leaf.w;
+ d('trback').disabled=round===1;d('trforward').disabled=round===30;
+ d('trtitle').textContent='Tree '+round+' of 30 · '+tree.leaves.length+' leaves';
+ let picture='',links='',path=[],index=0,maxDepth=Math.max(...tree.leaves.map(l=>l.id.length)),width=660;
+ function layout(node){
+ let y=36+node.id.length*91,active=leaf.id.startsWith(node.id),a,b,X;
+ if(node.left){a=layout(node.left);b=layout(node.right);X=(a+b)/2;
+ for(let [u,child] of [[a,node.left],[b,node.right]]){let bright=leaf.id.startsWith(child.id);links+=stroke(X,y+20,u,y+70,bright?green:gray,bright?4:2)}
+ }else X=(index++ + .5)*width/tree.leaves.length;
+ let text1=node.left?'#'+node.order+' '+names[node.j]+' ≤ '+F(node.cut):F(eta*node.w)+' bp';
+ let color=active?green:blue;
+ picture+='<rect x="'+(X-78)+'" y="'+(y-23)+'" width="156" height="46" rx="9" stroke="'+color+'" fill="'+(active?'#dcf7ef':'#f1f5fa')+'"/>'+txt(X,y-3,text1)+txt(X,y+15,(node.id||'Root')+' · '+node.N+' rows');
+ return X
+ }
+ layout(tree.root);d('trdiagram').innerHTML=svg(links+picture,74+maxDepth*91,'Best-first tree and highlighted forecast path',width);
+ let p=tree.root;while(p.left){let yes=x[p.j]<=p.cut;path.push(names[p.j]+' '+F(x[p.j])+(yes?' ≤ ':' > ')+F(p.cut));p=yes?p.left:p.right}
+ d('trpath').textContent=(path.join(' → ')||'No feasible positive split')+'\nLeaf correction = η × (−G)/(H + λ₂) = '+F(eta)+' × '+F(-leaf.G)+' / ('+leaf.N+' + '+l2+') = '+F(delta)+' bp';
+ d('trpred').textContent='Starting mean  '+F(base)+' bp\nBefore tree '+round+'  '+F(before)+' bp\nCorrection  '+F(delta)+' bp\nForecast  '+F(before+delta)+' bp';
+ d('trchoices').innerHTML=tree.trace.map((list,i)=>'<div class=math>Split '+(i+1)+' · '+list.map((o,k)=>(k?'':'<b>')+(o.node.id||'Root')+' ('+names[o.j]+' ≤ '+F(o.cut)+') gain '+F(o.gain)+(k?'':'</b>')).join('   /   ')+'</div>').join('')||'No candidate meets both leaf-size and gain requirements.';
+ let first=tree.trace[0]?.[0];d('trgain').textContent=first?[first.node,first.left,first.right].map(q=>(q.id||'Root')+'  G = '+F(q.G)+'   H = '+q.N+'   V = G²/[2(H + λ₂)] = '+F(q.v)).join('\n')+'\nGain = V(L) + V(R) − V(root) = '+F(first.gain):'No split.';
+ const X=i=>78+16*i,top=Math.max(...models.flatMap(t=>t.err)),Y=v=>184-158*v/top;
+ let best=0,s='';models.forEach((v,i)=>{if(v.err[1]<models[best].err[1])best=i});
+ for(let j=0;j<=3;j++)s+=stroke(78,Y(top*j/3),558,Y(top*j/3))+txt(37,Y(top*j/3)+4,F(top*j/3));
+ for(let i=0;i<=30;i+=5)s+=txt(X(i),205,i);
+ s+=txt(310,226,'Boosting round · MSE in bp²')+stroke(X(round),18,X(round),184,blue,2);
+ [green,orange].forEach((c,j)=>{s+='<polyline fill="none" stroke="'+c+'" stroke-width="3" points="'+models.map((v,i)=>X(i)+','+Y(v.err[j])).join(' ')+'"/>'+circle(X(round),Y(tree.err[j]),c)});
+ d('trcurve').innerHTML=svg(s,235,'Training and validation mean squared errors');
+ d('trloss').textContent='Round '+round+'   ·   Train '+F(tree.err[0])+'   ·   Validation '+F(tree.err[1])+'\nLowest validation MSE '+F(models[best].err[1])+' at round '+best
+}
+function setup(){
+ m=d('trmarket').selectedIndex;names=m?['Mom','Volume']:['OFI','Depth'];eta=.2;limit=4;minN=8;l2=2;bins=8;round=1;x=[.75,.25];
+ d('trparams').innerHTML='';d('trprobe').innerHTML='';
+ const control=(label,v,lo,hi,step,fn)=>slider('trparams',label,v,lo,hi,step,a=>{fn(a);fitTrees()});
+ let iter=slider('trparams','Trees used',round,1,30,1,a=>{round=a;draw()});
+ function move(i){iter.value=i;iter.oninput()}
+ d('trback').onclick=()=>move(round-1);d('trforward').onclick=()=>move(round+1);
+ control('Learning rate η',eta,.05,1,.05,v=>eta=v);control('Leaf limit',limit,2,4,1,v=>limit=v);control('Min rows per leaf',minN,2,48,1,v=>minN=v);control('L2 penalty',l2,0,20,1,v=>l2=v);control('Bins per feature',bins,2,16,1,v=>bins=v);
+ names.forEach((name,j)=>slider('trprobe',j?name+' percentile (0–1)':m?'Momentum score':'OFI score',x[j],j?0:-1,1,.01,v=>{x[j]=v;draw()}));fitTrees()
+}
+d('trreset').onclick=setup;d('trmarket').onchange=setup;setup()
 })();
 </script></html>
