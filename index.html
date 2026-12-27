@@ -1,7 +1,7 @@
 <!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Quant Lab · Interview workbook</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;background:#f3f5f8;color:#172945;font:15px/1.55 system-ui;max-width:1240px;padding:22px}header,nav,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #d5deea;padding-bottom:16px}strong{font-size:20px;letter-spacing:-.7px}small,.tag{font:bold 11px monospace;letter-spacing:1.4px;text-transform:uppercase;color:#536889}nav{margin:18px 0}button,select{font:inherit;font-size:14px;background:white;color:inherit;border:1px solid #ccd6e2;border-radius:9px;padding:8px 13px;cursor:pointer}button:hover,select:hover{border-color:#008779}.on,.primary{background:#143152;color:white}h1{font-size:clamp(26px,4vw,38px);letter-spacing:-1.3px;margin:8px 0}h2{font-size:19px;margin:0 0 10px}p{margin:6px 0 15px;color:#4b607b}.grid{display:grid;grid-template-columns:2fr 1fr;gap:16px;margin:18px 0}article,details{background:white;padding:20px;border:1px solid #dbe2ec;border-radius:15px;min-width:0}details{margin:10px 0}summary{cursor:pointer;font-weight:650}.dark{background:#0e213b;color:white}.dark p,.dark small{color:#afc5dc}svg{width:100%;display:block}svg text{font:14px monospace;fill:currentColor;text-anchor:middle}g[role]{cursor:pointer}g[role]:hover circle,g[role]:focus circle{stroke:white;stroke-width:4}input{accent-color:#008b7a;width:100%;margin:8px 0}label{display:block;margin:10px 0}output{float:right;color:#087767;font:bold 15px monospace}.math{background:#eef5fa;padding:12px;border-radius:8px;margin:12px 0;font:14px/1.7 monospace;overflow-wrap:anywhere;white-space:pre-line}.stats{display:flex;gap:20px;flex-wrap:wrap}.stats b{display:block;font: bold 21px monospace;color:#68edce}.sliders{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}section[hidden]{display:none}.tag{color:#087767}hr{border:0;border-top:1px solid #dde5ee;margin:16px 0}@media(max-width:820px){body{padding:12px}.grid,.sliders{grid-template-columns:1fr}.sliders{gap:0}article{padding:13px}nav{gap:5px}button{padding:7px 9px}}
-</style>
+#chapterbar{background:#dae6f1;padding:10px;border-radius:12px}#chapter{flex:1;min-width:0;font-weight:600}#reader{grid-template-columns:1fr 1fr}#notes h2{font-size:26px;line-height:1.25;margin:10px 0}#notes .math{border-left:3px solid #168c83;font:18px/1.6 Georgia,serif}#notes h3{font-size:16px;margin-bottom:4px}#chart{color:#435a77}#answers{display:flex;flex-wrap:wrap;gap:8px}#answers>div{flex:1;border-radius:8px;background:#e6f7f4;padding:9px;color:#006a62;font-size:13px}#answers>div+div{background:#fff1e9;color:#a13c14}#answers b{display:block;font:600 18px monospace}#practice pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#102945;color:#c8ffed;padding:15px;border-radius:9px}#practice p{margin:12px 0 0}#practice summary{font-weight:500}#practice h2{margin-top:25px}#work input{cursor:pointer}#progress{letter-spacing:0}#notes hr{margin-top:22px}@media(max-width:870px){#reader{grid-template-columns:1fr}#progress{width:100%}#chapter{width:50%}}</style>
 <header><strong>◈ &nbsp; Quant Lab</strong><small>Quantitative research &nbsp; / &nbsp; HFT + MFT</small></header>
 <nav><button class=on>Neuron lab</button><button>Linear regression</button><button>Sequence lab</button><button>Interview deck</button></nav>
 <section><div class=tag>01 &nbsp; / &nbsp; Multilayer perceptron</div><h1>Inside a 5-second forecast</h1>
@@ -21,8 +21,13 @@ L = ½(ŷ − y)²
 ∂L/∂wⱼᵢ = δ vⱼ φ′(zⱼ) xᵢ
 ∂L/∂bⱼ = δ vⱼ φ′(zⱼ)
 θ ← θ − η ∂L/∂θ</div>Try ReLU and move a hidden bias until z is negative. Its incoming gradient vanishes for this example. Switch to tanh and observe how saturation reduces the gradient. With Linear, the two layers collapse to a single affine map.</details></section>
-<section hidden><div class=tag>02 &nbsp; / &nbsp; Session 1</div><h1>Fit order flow to returns</h1><p>Adjust the line to minimize squared vertical errors across 31 synthetic observations. Add a shock and refit to see how one point changes the slope.</p>
-<div class=grid><article><svg id=plot viewBox="0 0 540 335"></svg><div id=metrics class=math></div></article><article><h2>ŷ = b + β · OFI</h2><div id=fitcontrols></div><button class=primary onclick="fit()">Fit OLS</button> <button onclick="shock=!shock;ols()">Toggle shock</button><p id=shockstate></p><p>Green shows the fitted line and orange shows residuals. Compare IC and R² as you change only the slope.</p></article></div><div id=theory></div></section>
+<section hidden><div class=tag>02 &nbsp; / &nbsp; Session 1 · 19 lessons</div><h1>Linear regression</h1>
+<p>Work through a derivation, change an assumption, then explain the result aloud. All experiments use synthetic data or theoretical curves.</p>
+<div id=chapterbar class=row><button id=prevL>←</button><select aria-label="Regression lesson" id=chapter></select><button id=nextL>→</button><small id=progress></small></div>
+<div class=grid id=reader><article id=notes></article><article id=work><div class=tag>Experiment</div><p id=task></p><div id=chart></div><div id=answers></div><div id=knobs></div><button id=resetL>Reset experiment</button></article></div>
+<div id=practice></div><div class=row><button class=primary id=completeL>Mark studied & continue →</button><button id=toggleL></button></div>
+<details><summary>Extra practice · fit a line to 31 order flow observations</summary><p>Change the intercept and slope, then toggle the shock and refit.</p>
+<div class=grid><article><svg id=plot viewBox="0 0 540 335"></svg><div id=metrics class=math></div></article><article><h2>ŷ = b + β · OFI</h2><div id=fitcontrols></div><button class=primary onclick="fit()">Fit OLS</button> <button onclick="shock=!shock;ols()">Toggle shock</button><p id=shockstate></p><p>Green shows the fitted line and orange shows residuals. Compare IC and R² as you change only the slope.</p></article></div></details><details><summary>Original regression review cards</summary><div id=theory></div></details></section>
 <section hidden><div class=tag>03 &nbsp; / &nbsp; Temporal models</div><h1>Which trades matter?</h1><p>Compare a causal CNN filter and a recurrent neuron on the same eight signed flow observations. Select a time step to inspect its history.</p><article><svg id=seq viewBox="0 0 700 210"></svg><div id=sc></div><div class=math id=calc></div><p>The CNN uses a three-event window with zero padding. The RNN carries a hidden state from the beginning. Increase the recurrent weight and compare the influence of earlier events.</p></article>
 <details open><summary>From a CNN to a CNN + GRU order book model</summary><p>Start with 100 snapshots × 10 levels × 4 channels (bid and ask relative prices and sizes). Apply shared spatial filters across neighboring levels at each time. Feed the resulting snapshot embeddings to a GRU in chronological order, then project the last state to 1s, 5s and 30s forecasts.</p><div class=math>hₜ = (1 − uₜ) hₜ₋₁ + uₜ h̃ₜ</div>Here u is a learned update fraction. Compare with a fixed EMA. A GRU can learn different update speeds when liquidity disappears. Test against a bank of EMAs using identical timestamps and latency assumptions.</details></section>
 <section hidden><div class=tag>04 &nbsp; / &nbsp; Mock interview</div><h1>Defend your model</h1><p>Answer aloud first. Mark each card for another pass or move it to mastered. Progress lasts for this page session.</p><article id=deck></article></section>
@@ -83,4 +88,594 @@ slider('sc','Time step',7,1,8,1,v=>{t=v-1;seq()});slider('sc','Recurrent weight'
 let pos=0,done=new Set();
 function deck(i){pos=(i+cards.length)%cards.length;$('deck').innerHTML='<small>Card '+(pos+1)+' / '+cards.length+' · '+done.size+' mastered</small><h2>'+cards[pos][0]+'</h2><details><summary>Reveal model answer</summary><p>'+cards[pos][1]+'</p></details><div class=row><button onclick="deck(pos-1)">Previous</button><button onclick="done.delete(pos);deck(pos+1)">Review again</button><button class=primary onclick="done.add(pos);deck(pos+1)">Mastered ✓</button><button onclick="deck(pos+1)">Next</button></div>'}
 deck(0)
+</script>
+<script>
+(()=>{
+const lessons=[
+ [
+  "Matrix calculus",
+  "Find the minimum",
+  "A forecast can have the right direction and the wrong scale. Move the OFI slope toward the bottom of the loss curve.",
+  "For n rows and p columns including the intercept, X is n × p and β is p × 1.",
+  "L = (y − Xβ)ᵀ(y − Xβ) = yᵀy − 2βᵀXᵀy + βᵀXᵀXβ",
+  "Differentiate the cross term and use ∇(βᵀAβ) = (A + Aᵀ)β.",
+  "∇L = 2Xᵀ(Xβ − y) = 0  ⇒  XᵀXβ̂ = Xᵀy",
+  "The Hessian is 2XᵀX. Its quadratic form is 2‖Xv‖² ≥ 0, strictly positive for nonzero v under full column rank.",
+  "",
+  "Slope β,-1,2,.01,.15;Intercept,-1,1,.01,-.35",
+  "Centered OFI with E[x²] = 1, true intercept 0, slope 0.6 and independent noise variance 0.2. Find the minimum on the loss contours. Each ring has constant MSE. The arrow follows the negative gradient.",
+  "MSE",
+  "Slope gradient",
+  "",
+  "",
+  "Use a linear five-second forecast as the baseline for a tree model. Keep the forecast timestamps identical.",
+  "What if X has duplicate columns?",
+  "The loss stays convex. Coefficients can differ by a null-space vector without changing fitted values.",
+  "Why avoid explicit inversion?",
+  "It adds work and forming XᵀX squares the condition number. Solve by QR or SVD.",
+  "b = np.linalg.lstsq(X, y, rcond=None)[0]",
+  "Eigen::VectorXd b = X.colPivHouseholderQr().solve(y);",
+  "What if every row is copied twice?",
+  "The loss and gradient double, leaving the minimizer unchanged. Treating duplicates as independent spuriously narrows conventional intervals."
+ ],
+ [
+  "Orthogonal projection",
+  "Where the residual lives",
+  "The projection is the closest achievable fitted vector. Rotate the scene to see the perpendicular residual.",
+  "Full rank gives the fitted vector by substituting the OLS solution.",
+  "ŷ = Xβ̂ = X(XᵀX)⁻¹Xᵀy = Py",
+  "Transpose and multiply P by itself. Symmetry and idempotence make it an orthogonal projector.",
+  "Pᵀ = P,  P² = P,  e = (I − P)y,  Xᵀe = 0",
+  "For any candidate Xb, the two error components are perpendicular. Thus ‖y − Xb‖² = ‖e‖² + ‖ŷ − Xb‖².",
+  "",
+  "Rotation (degrees),0,360,1,35;Residual height,.1,2,.1,1",
+  "The plane spans two features in three observations. ŷ = (1, 0.7, 0). Rotate the view, then change residual height.",
+  "Residual norm",
+  "RSS",
+  "",
+  "",
+  "A zero training correlation with OFI does not rule out residual dependence on OFI × spread.",
+  "Why do residuals sum to zero?",
+  "An intercept puts the all-ones vector in the design space. Orthogonality gives 1ᵀe = 0.",
+  "Does Ridge retain this property for every feature?",
+  "No. With L2 penalty λ‖β‖², penalized columns satisfy Xᵀe = λβ̂. An unpenalized intercept retains zero residual sum.",
+  "e = y - X @ np.linalg.lstsq(X,y,rcond=None)[0]",
+  "Eigen::VectorXd e = y - X * X.colPivHouseholderQr().solve(y);",
+  "Can you apply P to a million rows efficiently?",
+  "Never materialize the full hat matrix. Compute fitted values using Xβ̂ or Q(Qᵀy) with thin QR."
+ ],
+ [
+  "Gauss–Markov theorem",
+  "Compare unbiased estimators",
+  "Under zero conditional mean, full rank and spherical errors, OLS minimizes covariance among estimators linear in y and unbiased for every β.",
+  "Write OLS as Ay and any competing linear unbiased estimator as (A + D)y.",
+  "A = (XᵀX)⁻¹Xᵀ,  AX = I,  (A + D)X = I  ⇒  DX = 0",
+  "With Ω = σ²I, the cross terms vanish since ADᵀ = (XᵀX)⁻¹(DX)ᵀ.",
+  "Var((A + D)y ∣ X) − Var(Ay ∣ X) = σ²DDᵀ",
+  "For every v, σ²‖Dᵀv‖² ≥ 0. This compares variances, with no normality assumption.",
+  "",
+  "Weight on first return,0,1,.01,.85;Noise SD,.2,2,.1,1",
+  "Two independent normal returns share a zero mean and equal variance. Compare their weighted mean with OLS at equal weights. The curves are exact sampling densities.",
+  "OLS variance",
+  "Weighted variance",
+  "",
+  "",
+  "In an intercept-only model for two independent futures returns, overweighting one equally noisy observation raises uncertainty.",
+  "What does BLUE stand for?",
+  "Best linear unbiased estimator. Best refers to covariance under the stated assumptions.",
+  "Can a biased model win out of sample?",
+  "Yes. Shrinkage can reduce prediction variance more than it increases squared bias. BLUE does not compare biased estimators.",
+  "estimate = w*y[0] + (1-w)*y[1]",
+  "double estimate = w*y[0] + (1-w)*y[1];",
+  "What changes with known nonspherical covariance?",
+  "Whiten with a factor of Ω⁻¹ and use GLS. The comparison then applies to the transformed linear model."
+ ],
+ [
+  "Bias and variance",
+  "Trade bias for stability",
+  "A high-capacity model can fit small historical patterns that change across samples.",
+  "At a fixed test point let μ be the true mean and m the mean prediction over training samples. Assume independent test noise with mean zero.",
+  "y − f̂ = (y − μ) + (μ − m) + (m − f̂)",
+  "Square and average. Cross terms vanish by centering and independence.",
+  "Test MSE = σ² + Bias² + Var(f̂)",
+  "In the toy model p orthogonal coefficients each add 1/n variance at a test point with unit-magnitude coordinates. The assumed squared approximation bias is 1/p.",
+  "",
+  "Feature count,1,40,1,15;Independent rows,50,1000,10,100",
+  "Assume unit noise variance. Minimize excess risk = 1/p + p/n. The continuous optimum is √n. Try increasing n.",
+  "Bias²",
+  "Variance",
+  "",
+  "",
+  "Many similar OFI horizons can raise estimation variance. Check stability across weeks before trusting a gain.",
+  "What happens to the ideal complexity here when n quadruples?",
+  "It doubles because the derivative −1/p² + 1/n vanishes at √n.",
+  "How would you estimate prediction variance?",
+  "Refit on chronological blocks and compare predictions on a common holdout. Regime changes also contribute to the observed variation.",
+  "risk = 1 + 1/p + p/n",
+  "double risk = 1 + 1.0/p + double(p)/n;",
+  "Why can time-series refits overstate pure variance?",
+  "A changing conditional mean moves the target itself. Evaluate across regimes and distinguish drift from sampling variation."
+ ],
+ [
+  "Multicollinearity",
+  "Watch a coefficient change sign",
+  "Correlated signals compete to explain the same returns. Their difference can be weakly identified.",
+  "Use standardized features with correlation ρ and standalone ICs 0.10 and 0.08. Standardize the target too.",
+  "Rβ = c,  R = [[1,ρ],[ρ,1]],  c = [0.10,0.08]ᵀ",
+  "Invert the two-by-two matrix. The denominator shrinks as the predictors align.",
+  "β₁ = (.10 − .08ρ)/(1 − ρ²),  β₂ = (.08 − .10ρ)/(1 − ρ²)",
+  "β₂ crosses zero at ρ = .8. Under spherical errors the variance inflation factor is 1/(1 − ρ²).",
+  "",
+  "Feature correlation,0,.999,.001,.95",
+  "Move past 0.8. Near 1, small IC estimation errors cause large weight swings. VIF is available below.",
+  "Fast weight",
+  "Slow weight",
+  "",
+  "",
+  "A long fast-OFI and short slow-OFI combination may encode acceleration. Test its stability on later days.",
+  "Do positive standalone ICs force positive weights?",
+  "No. Each coefficient measures a partial effect after the other feature is included.",
+  "What if ρ reaches exactly one?",
+  "Identical standardized features must then have identical ICs. The specified unequal ICs become impossible, and the design loses rank.",
+  "weights = np.linalg.solve([[1,r],[r,1]],[.1,.08])",
+  "double slow = (.08-.10*r)/(1-r*r);",
+  "Can unstable coefficients give stable forecasts?",
+  "Yes. Opposing coefficient changes nearly cancel on correlated features. Stress a future regime where the correlation breaks."
+ ],
+ [
+  "Heteroskedasticity",
+  "Unequal noise across market states",
+  "Volatility can rise with flow magnitude. The slope can remain unbiased while its usual standard error becomes unreliable.",
+  "For a no-intercept model with fixed x, independent errors and zero conditional means, expand the slope error.",
+  "β̂ − β = Σxᵢεᵢ / Σxᵢ²",
+  "Take the variance. Independence removes cross terms but each observation has its own variance.",
+  "Var(β̂) = Σxᵢ²σᵢ² / (Σxᵢ²)²",
+  "Replacing σᵢ² by squared residuals yields HC0. HC3 additionally divides each squared residual by (1 − hᵢᵢ)² to adjust for leverage.",
+  "",
+  "High-flow noise SD,1,6,.1,3",
+  "50 observations at absolute flow 1 have SD 1. Another 50 at absolute flow 3 have the selected SD. Compare a common-variance plug-in using average noise variance with the exact conditional SE.",
+  "Pooled SE",
+  "True SE",
+  "",
+  "",
+  "High-flow liquidation periods may dominate coefficient uncertainty. Check residual spread by liquidity bucket.",
+  "Does changing variance alone bias OLS?",
+  "No, provided conditional mean zero still holds.",
+  "Does HC3 handle overlapping labels?",
+  "It adjusts for unequal variance and leverage. Serial dependence needs a dependence-aware method such as HAC.",
+  "import statsmodels.api as sm; fit = sm.OLS(y,X).fit(cov_type='HC3')",
+  "double se = std::sqrt(50*(1+9*s*s))/500;",
+  "Why is the pooled SE too small when high-flow noise grows?",
+  "The noisy group has nine times the squared regressor per row, so it matters disproportionately to slope uncertainty."
+ ],
+ [
+  "Autocorrelated residuals",
+  "See shared forward returns",
+  "Two nearby labels can use almost all the same future price increments.",
+  "For independent, equal-variance one-second increments, sum H consecutive increments. In the zero-signal example the labels are also residuals.",
+  "Var(yₜ) = Hσ²,  Cov(yₜ,yₜ₊ₖ) = max(H − k,0)σ²",
+  "Divide by the variance. For the sample mean, sum both sides of the autocorrelation sequence.",
+  "ρₖ = max(1 − k/H,0),  1 + 2Σₖ₌₁ᴴ⁻¹ρₖ = H",
+  "For a long series of n labels, the effective sample size for their mean is approximately n/H. Regression uncertainty depends on xₜeₜ.",
+  "",
+  "Lag in seconds,0,120,1,1;Horizon H,1,120,1,30",
+  "Compare label correlation across lags. Set lag equal to H to eliminate mechanical overlap. The second number counts shared increments.",
+  "Correlation",
+  "Shared seconds",
+  "",
+  "",
+  "For one-second features and a 30-second target, purge training labels that reach into validation. Inspect residual dependence beyond 30 seconds.",
+  "Must you discard every overlapping observation?",
+  "No. You can train on overlapping rows with careful boundaries and use dependence-aware inference.",
+  "Why might residuals still correlate beyond H?",
+  "Persistent omitted states, intraday patterns or model misspecification can generate longer dependence.",
+  "rho = max(0,1-k/H)",
+  "double rho = std::max(0.0,1-double(k)/H);",
+  "Does serial correlation imply biased OLS?",
+  "No. Strict exogeneity suffices for conditional unbiasedness. With feedback from past errors to later features, check the weaker moment and dependence conditions needed for consistency."
+ ],
+ [
+  "Omitted variable bias",
+  "Remove a market driver",
+  "When two features share predictive information, dropping one changes the interpretation of the remaining slope.",
+  "Let standardized x and z have correlation ρ. Assume y = .02x + γz + ε with the error orthogonal to both.",
+  "βshort = Cov(x,y)/Var(x)",
+  "Substitute the full model and separate the covariances.",
+  "βshort = .02 + γρ,  bias = γρ",
+  "The slope changes only if the omitted driver both matters and correlates with x in this model.",
+  "",
+  "Correlation ρ,-.95,.95,.01,.8;Omitted effect γ,-.2,.2,.01,.1",
+  "The full-model effect is fixed at .02. Set either control to zero to remove the omitted-variable bias.",
+  "Reduced slope",
+  "Full slope",
+  "",
+  "",
+  "Signed volume can proxy for OFI. When their correlation changes across venues the standalone forecast may degrade.",
+  "Is the reduced model useless?",
+  "It can predict well when z is unavailable and the proxy relationship is stable.",
+  "Can including more controls hurt?",
+  "Yes. A noisy redundant predictor increases estimation variance. A control affected by the outcome can also distort interpretation.",
+  "short_slope = .02 + gamma*rho",
+  "double shortSlope = .02 + gamma*rho;",
+  "How would you test whether an omitted venue matters?",
+  "Align its feed by receipt time, add a lagged price difference and compare partial slopes and holdout errors across independent periods."
+ ],
+ [
+  "Endogeneity",
+  "Separate prediction from causality",
+  "A regressor correlated with the structural error can give a precise but misleading estimate of a causal effect.",
+  "Center x and assume y = βx + u. For stable moments and positive regressor variance, divide numerator and denominator by n.",
+  "β̂ = β + Σxᵢuᵢ / Σxᵢ²",
+  "Apply a law of large numbers to the two moments.",
+  "plim β̂ = β + Cov(x,u)/Var(x) = β + ρσᵤ/σₓ",
+  "More observations concentrate the estimate around this shifted limit. Robust standard errors cannot identify the structural effect.",
+  "",
+  "Correlation of x and u,-.9,.9,.01,.4;Regressor SD,.5,3,.1,1",
+  "True slope .3 and error SD 1. Compare the predictive slope with the structural slope as a shared shock becomes stronger.",
+  "OLS limit",
+  "Structural slope",
+  "",
+  "",
+  "News can move both aggressive trading and prices. A simultaneous impact regression can mistake this common response for causal impact.",
+  "Can an endogenous feature still predict?",
+  "It can, if available at decision time and the conditional relationship persists. That does not establish causality.",
+  "What would a valid instrument require?",
+  "Relevance, exclusion and orthogonality to the structural error. For one instrument the centered IV slope is Cov(z,y)/Cov(z,x). A lag alone guarantees none of these.",
+  "iv = np.dot(z,y)/np.dot(z,x)  # centered, valid and relevant instrument",
+  "double iv = z.dot(y)/z.dot(x); // centered Eigen vectors",
+  "Why is a weak instrument dangerous?",
+  "The sample first-stage covariance can be near zero. The ratio becomes unstable and conventional normal approximations can fail."
+ ],
+ [
+  "QR and SVD",
+  "Diagnose an unstable solve",
+  "Nearly identical columns create a direction with little variation. Compare numerical sensitivity before solving.",
+  "For thin QR, X = QR with orthonormal Q. Decompose the residual into orthogonal parts.",
+  "‖y − QRβ‖² = ‖Qᵀy − Rβ‖² + ‖(I − QQᵀ)y‖²",
+  "Solve Rβ = Qᵀy for full rank. With X = UΣVᵀ, invert retained singular values for the minimum-norm solution.",
+  "β̂ = Σᵢ vᵢ(uᵢᵀy)/sᵢ,  κ₂(XᵀX) = κ₂(X)²",
+  "For two unit-norm columns with correlation ρ, singular values are √(1 ± ρ). Small s amplifies noise. Truncation changes the fitted model.",
+  "",
+  "Column correlation,0,.9999,.0001,.99",
+  "Compare the condition numbers on a log scale. Inspect both singular values below.",
+  "κ(X)",
+  "κ(XᵀX)",
+  "",
+  "",
+  "Closely spaced EMA windows often produce near collinearity. Use pivoted QR or SVD as a reference when validating fast batch solvers.",
+  "When is QR enough?",
+  "Full-rank least squares with reasonable conditioning. Pivoting helps reveal rank.",
+  "Why avoid solving the normal equations blindly?",
+  "Squaring the condition number can lose precision. SVD exposes weak directions but cannot create missing information.",
+  "Q,R = np.linalg.qr(X); beta = np.linalg.solve(R,Q.T@y)",
+  "Eigen::VectorXd beta = X.jacobiSvd(Eigen::ComputeThinU | Eigen::ComputeThinV).solve(y);",
+  "How do you choose an SVD cutoff?",
+  "Separate numerical rank tolerance from predictive regularization. Tune deliberate truncation on prior validation dates and compare against Ridge."
+ ],
+ [
+  "Significance and intervals",
+  "How precise is the estimate?",
+  "A small coefficient can be statistically detectable yet too small to trade.",
+  "For full rank with independent Gaussian errors of common variance, estimate residual variance using p fitted parameters including the intercept.",
+  "s² = RSS/(n − p),  SEⱼ = s √[(XᵀX)⁻¹]ⱼⱼ",
+  "Under the null, divide the estimated difference by its standard error. Invert the two-sided test to obtain the interval.",
+  "t = (β̂ⱼ − β₀)/SEⱼ,  CI = β̂ⱼ ± t₀.₉₇₅,ₙ₋ₚ SEⱼ",
+  "The experiment uses known σ and a normal 95% interval with centered Σx² = n. With estimated noise use the t critical value under classical assumptions.",
+  "",
+  "Independent rows,100,10000,100,1600;Noise SD,.5,5,.1,2;Estimated slope,-.2,.2,.005,.08",
+  "The two lines are the lower and upper limits. Find when both limits lie on one side of zero.",
+  "Lower 95%",
+  "Upper 95%",
+  "",
+  "",
+  "A tiny IC selected after thousands of tests needs an untouched holdout and multiple-testing checks. A narrow interval cannot establish net profit.",
+  "Does a 95% interval assign 95% probability to this fixed β?",
+  "The frequentist procedure covers the true parameter in 95% of repeated samples under its assumptions.",
+  "Why is a prediction interval wider?",
+  "A future outcome also includes a new error. With iid noise its variance adds σ² to the uncertainty of the estimated mean.",
+  "import statsmodels.api as sm; ci = sm.OLS(y,X).fit().conf_int(alpha=.05)",
+  "double halfWidth = 1.96*sigma/std::sqrt(n); // known Gaussian SD",
+  "How would you test many correlated alphas?",
+  "Track the full search, control false discoveries under suitable dependence assumptions, then confirm selected signals on untouched later dates."
+ ],
+ [
+  "In-sample and OOS R²",
+  "Test forecast calibration",
+  "Correlation ignores positive rescaling. Squared prediction error is sensitive to it.",
+  "In training, OLS with an intercept gives TSS = ESS + RSS by residual orthogonality. With nonconstant fits, R² = Corr(y,ŷ)².",
+  "R²test = 1 − Σ(y − ŷ)² / Σ(y − benchmark)²",
+  "For centered test values, a zero benchmark, positive forecast scale a = SD(ŷ)/SD(y) and IC ρ, expand the square.",
+  "R²test = 2ρa − a² = ρ² − (a − ρ)²",
+  "For positive ρ the maximum occurs at a = ρ. Above twice ρ the forecast loses to zero despite positive IC.",
+  "",
+  "Forecast scale,.01,1,.01,.5;Test IC,.01,.5,.01,.1",
+  "Keep IC fixed and change forecast size. The second curve is the best R² attainable by rescaling for this IC.",
+  "OOS R²",
+  "Scale optimum R²",
+  "",
+  "",
+  "Calibrate on earlier dates only. Compare 15-minute futures forecasts against zero and a frozen baseline at the same timestamps.",
+  "Can adding features lower training R²?",
+  "For nested unpenalized least squares on the same rows, the old solution is feasible, so training R² cannot fall.",
+  "Can a negative OOS R² coexist with useful ranking?",
+  "Yes. The ordering can contain signal even when excessive forecast magnitude inflates MSE.",
+  "r2 = 1 - np.sum((y-pred)**2)/np.sum((y-base)**2)",
+  "double r2 = 1-(y-pred).squaredNorm()/(y-base).squaredNorm();",
+  "Can OOS R² exceed one?",
+  "No with a positive denominator and ordinary squared loss. It is undefined when the benchmark has zero squared error."
+ ],
+ [
+  "Weighted least squares",
+  "Choose whose errors count",
+  "Weighting changes the influence of each row. Under a correct mean model and independent unequal noise, inverse-variance weights improve efficiency.",
+  "Minimize a weighted sum using positive diagonal W.",
+  "L = (y − Xβ)ᵀW(y − Xβ),  ∇L = −2XᵀW(y − Xβ)",
+  "Set the gradient to zero or multiply each row and target by the square root of its weight.",
+  "XᵀWXβ̂ = XᵀWy,  X* = √W X,  y* = √W y",
+  "For a through-origin regression the slope is Σwxy/Σwx². GLS generalizes this with W = Ω⁻¹ when the covariance is known and invertible.",
+  "",
+  "Noisy group relative SD,1,8,.1,3;Noisy group slope,-1,2,.05,1.4",
+  "Two groups have equal Σx² and observed slopes .2 and the selected value. The second group gets weight 1/SD². Compare pooled slopes.",
+  "WLS slope",
+  "OLS slope",
+  "",
+  "",
+  "Estimate volatility from prior observations and cap extreme weights. Validate separately in quiet and high-volume sessions.",
+  "Why multiply by √w rather than w?",
+  "Squaring the transformed residual introduces exactly w. Multiplication by w would square the intended weight.",
+  "Is WLS always preferable?",
+  "No. Misspecified weights can cost efficiency and a changing conditional mean makes the choice of weighting economically important.",
+  "s = np.sqrt(w); beta = np.linalg.lstsq(X*s[:,None],y*s,rcond=None)[0]",
+  "Eigen::VectorXd beta = (s.asDiagonal()*X).colPivHouseholderQr().solve(s.asDiagonal()*y); // s = sqrt(w)",
+  "Can target normalization reproduce WLS?",
+  "Scale both the target and the entire design row, including its intercept, by inverse SD. Scaling only y changes the model."
+ ],
+ [
+  "Robust regression",
+  "Control a price shock",
+  "Compare mean, median and Huber fits in an intercept-only model. Huber limits the effect of large residuals.",
+  "For residual r and threshold δ, choose quadratic loss near zero and a tangent line outside.",
+  "Lδ(r) = r²/2 for abs(r) ≤ δ, otherwise δ(abs(r) − δ/2)",
+  "Its derivative is the clipped residual. The slope equation generalizes to Xᵀψ(e) = 0.",
+  "ψ(r) = clip(r,−δ,δ),  w = min(1,δ/abs(r))",
+  "Iteratively reweighted least squares uses weight 1 at zero. LAD minimizes absolute errors and estimates a conditional median in the unrestricted case.",
+  "",
+  "Shock return,-12,12,.1,8;Huber threshold,.1,4,.1,1",
+  "Four observations equal zero and one equals the shock. Solve 4ψ(−μ) + ψ(shock − μ) = 0. The LAD estimate stays at zero.",
+  "Mean (OLS)",
+  "Huber",
+  "",
+  "",
+  "Inspect extreme prints before downweighting. A genuine liquidation may carry much of the strategy’s expected return.",
+  "When does Huber equal OLS here?",
+  "When every residual at the mean lies within δ, including the shock residual of 4 × shock / 5.",
+  "Does Huber protect against high leverage?",
+  "Only partly. The score multiplies the clipped residual by x. Extreme predictor values can still dominate.",
+  "huber = np.clip(shock/5,-delta/4,delta/4)",
+  "double huber = std::clamp(shock/5.0,-delta/4.0,delta/4.0);",
+  "Why scale the Huber threshold by volatility?",
+  "A fixed threshold in basis points clips many more observations during volatile periods. A causal scale estimate makes the threshold comparable across regimes."
+ ],
+ [
+  "Frisch–Waugh–Lovell",
+  "Measure incremental alpha",
+  "Remove existing predictors from both the target and candidate feature before assessing the new information.",
+  "For y = Xβ + zγ + ε, hold γ fixed. Fitting the remaining coefficients projects y − zγ onto X.",
+  "M = I − Pₓ,  minγ ‖M(y − zγ)‖²",
+  "Since M is symmetric and idempotent, differentiating leaves a scalar regression on residuals.",
+  "γ̂ = (zᵀMy)/(zᵀMz),  ΔR² = (c − rρ)²/(1 − ρ²)",
+  "Here one standardized baseline has IC r = .10. Candidate IC is c and its correlation with the baseline is ρ. Incremental R² uses the original target variance.",
+  "",
+  "Feature correlation,-.95,.95,.01,.95;Candidate IC,-.1,.1,.005,.09",
+  "Compare A (.95, .09) with B (.05, .03). Standalone R² can be a poor guide to extra information.",
+  "Incremental R²",
+  "Standalone R²",
+  "",
+  "",
+  "Residualize replenishment against OFI and OBI. Validate the augmented forecast out of sample with training-only residualization fits.",
+  "Why residualize z too?",
+  "Its shared component inflates the denominator if you regress residual returns on raw z, shrinking the partial slope.",
+  "Is partial IC squared the same as ΔR²?",
+  "Partial IC² divides ΔR² by the unexplained share 1 − R² of the baseline.",
+  "res = lambda v: v-X@np.linalg.lstsq(X,v,rcond=None)[0]; gamma = res(z)@res(y)/(res(z)@res(z))",
+  "double gamma = zr.dot(yr)/zr.squaredNorm(); // residual vectors",
+  "Does ordinary FWL apply unchanged to Ridge?",
+  "No. A Ridge smoother is generally not idempotent. Eliminate the penalized block from its normal equations instead."
+ ],
+ [
+  "Newey–West HAC",
+  "Count dependent score shocks",
+  "Regression uncertainty depends on the score xₜeₜ. Positive dependence usually increases the standard error of the average.",
+  "Form gₜ = xₜeₜ and unnormalized lag sums Γₖ = Σₜ gₜgᵀₜ₋ₖ.",
+  "S = Γ₀ + Σₖ₌₁ᴸ (1 − k/(L+1))(Γₖ + Γₖᵀ)",
+  "Sandwich the weighted score sum between inverse design matrices. Do not divide by n again with this convention.",
+  "V = (XᵀX)⁻¹ S (XᵀX)⁻¹",
+  "The chart uses population scalar score autocorrelations ρᵏ. The infinite-lag variance multiplier is (1+ρ)/(1−ρ).",
+  "",
+  "Bandwidth L,0,80,1,5;Score persistence,0,.95,.01,.8",
+  "Compare the Bartlett-weighted SE multiplier with its long-run limit. These are theoretical ratios. Estimated long lags also add sampling noise.",
+  "HAC ratio",
+  "Limit",
+  "",
+  "",
+  "Sort one asset chronologically. For multiple instruments, address same-time cross-sectional dependence before applying a time-series estimator.",
+  "Does HAC change OLS forecasts?",
+  "No. It changes the estimated sampling covariance and therefore intervals and test statistics.",
+  "Why try multiple bandwidths?",
+  "Small L can miss dependence and Bartlett weights taper even included lags. Large L can be noisy in finite samples.",
+  "import statsmodels.api as sm; result = sm.OLS(y,X).fit(cov_type='HAC',cov_kwds={'maxlags':L})",
+  "double weight = 1-double(k)/(L+1); // Bartlett weight for 1 ≤ k ≤ L",
+  "Can HAC repair look-ahead leakage?",
+  "No. Rebuild features using decision-time availability and refit. Covariance estimation cannot undo future information."
+ ],
+ [
+  "Measurement error",
+  "Quantify attenuation",
+  "Independent noise added to a predictor inflates its variance without adding predictive covariance.",
+  "Let observed w = x + u, with u independent of x and the return error. Assume y = βx + ε and Cov(x,ε) = 0.",
+  "Cov(w,y) = β Var(x),  Var(w) = Var(x) + Var(u)",
+  "Insert the two moments into the univariate slope formula.",
+  "βobserved = β Var(x)/(Var(x) + Var(u))",
+  "The fraction is the reliability ratio. This attenuation formula assumes classical additive measurement noise.",
+  "",
+  "Noise SD,0,4,.05,1;Signal SD,.2,2,.1,1",
+  "The true slope is .6. Match signal and measurement noise SDs to halve the coefficient.",
+  "Observed slope",
+  "True slope",
+  "",
+  "",
+  "Compare snapshot-based trade signs with event-level data aligned by receipt time. Latency may also shift the forecast horizon.",
+  "What if independent noise affects only y?",
+  "It raises residual variance but leaves the population slope unchanged if the noise is orthogonal to x.",
+  "Can data errors reverse the slope?",
+  "Yes if errors correlate with the signal or outcome. The classical attenuation result then no longer applies.",
+  "observed = beta*sx**2/(sx**2+su**2)",
+  "double observed = beta*sx*sx/(sx*sx+su*su);",
+  "Could repeated measurements identify reliability?",
+  "Independent replicate errors around the same latent signal let cross-replicate covariance estimate signal variance. Shared feed errors violate this argument."
+ ],
+ [
+  "Optimal alpha combination",
+  "Price the value of diversity",
+  "Signal weights depend on both predictive covariance and redundancy.",
+  "For centered signals α, set Σ = E[ααᵀ] and c = E[αy]. Expand expected loss.",
+  "MSE = E[y²] − 2wᵀc + wᵀΣw",
+  "The gradient gives Σw = c. For nonsingular Σ the same direction maximizes correlation by Cauchy–Schwarz after whitening.",
+  "ICmax² = cᵀΣ⁻¹c / Var(y)",
+  "For two standardized signals with equal positive IC q, each OLS weight is q/(1+ρ) when y is standardized. Combined IC is q√(2/(1+ρ)).",
+  "",
+  "Pair correlation,-.8,.99,.01,.5;Individual IC,.01,.2,.01,.1",
+  "Keep both standalone ICs fixed. Compare two independent signals with two almost identical signals.",
+  "Combined IC",
+  "Single IC",
+  "",
+  "",
+  "Combine cross-venue deviation and local flow. Estimate covariance on training data, regularize unstable directions and assess turnover separately.",
+  "Is this a portfolio optimizer?",
+  "It minimizes return forecast MSE. A trading optimizer also needs risk, costs and position constraints.",
+  "What happens with identical signals?",
+  "The correlation gain vanishes. Multiple weights give the same forecast and the inverse becomes singular.",
+  "w = np.linalg.solve(Sigma,c)",
+  "Eigen::VectorXd w = Sigma.ldlt().solve(c); // positive definite",
+  "What changes under turnover costs?",
+  "Weight changes affect trading costs and net returns. Optimize a cost-aware objective and test stability instead of relying on the IC bound."
+ ],
+ [
+  "Online and rolling OLS",
+  "Learn after labels mature",
+  "A new feature vector is available now. Its forward return enters training only after the horizon has elapsed.",
+  "For a window of matured pairs maintain A = Σxxᵀ and d = Σxy. Add the newest pair and remove the oldest.",
+  "A ← A + xₙxₙᵀ − xₒxₒᵀ,  d ← d + xₙyₙ − xₒyₒ",
+  "Solve Aβ = d. For exponential forgetting replace the subtraction by scaling old statistics with λ before adding the new pair.",
+  "K = Px/(λ + xᵀPx),  β ← β + K(y − xᵀβ),  P ← (P − KxᵀP)/λ",
+  "P is the inverse prior information matrix. The rank-one update costs O(p²). Initialize with positive regularization and monitor conditioning.",
+  "",
+  "Decision time,1,100,1,70;Window size,5,50,1,20;Label delay,1,20,1,5",
+  "Unit predictor, slope +1 through t = 50 then −1. No noise. Compare rolling and expanding estimates from rows i ≤ t − delay. Gaps mean no labels yet.",
+  "Rolling",
+  "Expanding",
+  "",
+  "",
+  "Buffer timestamped vectors, match matured outcomes, and replay the same order in backtests. Periodically rebuild rolling statistics to limit drift.",
+  "Why does the rolling estimate lag the change?",
+  "Label delay postpones the first evidence. Old observations then persist until they leave the window.",
+  "What can break an inverse downdate?",
+  "Removing a row can destroy rank. Monitor the smallest eigenvalue and rebuild or regularize before solving.",
+  "A += np.outer(xn,xn)-np.outer(xo,xo); d += xn*yn-xo*yo",
+  "A.noalias() += xn*xn.transpose()-xo*xo.transpose(); d += xn*yn-xo*yo;",
+  "How do you handle missing outcomes?",
+  "Match observations by time, never replace an unavailable forward return with zero, and monitor whether missingness concentrates in stressed markets."
+ ]
+], curves=[(a,b,c)=>[.2+b*b+(a-.6)**2,2*(a-.6)],
+(a,b,c)=>[b,b*b],
+(a,b,c)=>[b*b/2,b*b*(a*a+(1-a)**2)],
+(a,b,c)=>[1/a,a/b],
+(a,b,c)=>[(.1-.08*a)/(1-a*a),(.08-.1*a)/(1-a*a)],
+(a,b,c)=>[Math.sqrt((1+a*a)/1000),Math.sqrt(50*(1+9*a*a))/500],
+(a,b,c)=>[Math.max(0,1-a/b),Math.max(0,b-a)],
+(a,b,c)=>[.02+a*b,.02],
+(a,b,c)=>[.3+a/b,.3],
+(a,b,c)=>[Math.sqrt((1+a)/(1-a)),(1+a)/(1-a)],
+(a,b,c)=>[c-1.96*b/Math.sqrt(a),c+1.96*b/Math.sqrt(a)],
+(a,b,c)=>[2*a*b-a*a,b*b],
+(a,b,c)=>[(.2*a*a+b)/(a*a+1),(.2+b)/2],
+(a,b,c)=>[a/5,Math.sign(a)*Math.min(Math.abs(a)/5,b/4)],
+(a,b,c)=>[(b-.1*a)**2/(1-a*a),b*b],
+(a,b,c)=>[Math.sqrt(1+2*sum(Array.from({length:a},(_,i)=>(1-(i+1)/(a+1))*b**(i+1)))),Math.sqrt((1+b)/(1-b))],
+(a,b,c)=>[.6*b*b/(b*b+a*a),.6],
+(a,b,c)=>[b*Math.sqrt(2/(1+a)),b],
+(a,b,c)=>[rolling(a,b,c),rolling(a,100,c)]], S=Math.sqrt;
+const rolling=(t,w,h)=>{const k=t-h;if(k<1)return NaN;let length=Math.min(k,w);return 1-2*Math.min(length,Math.max(0,k-50))/length};
+const fmt=v=>!Number.isFinite(v)?'Waiting':v===0?'0':Math.abs(v)<.001||Math.abs(v)>=10000?v.toExponential(2):String(+v.toFixed(4));
+let index=0,studied=new Set(),args=[],cfg=[];
+try{studied=new Set(JSON.parse(localStorage.getItem('ql.studied.v1')||'[]'))}catch{}
+const line=(x,y,X,Y,color,width=2)=>'<line x1="'+x+'" y1="'+y+'" x2="'+X+'" y2="'+Y+'" stroke="'+color+'" stroke-width="'+width+'"/>';
+const green='#008579',red='#d26029',navy='#244367';
+function geometry(a,b){
+ const cos=Math.cos(a*Math.PI/180),sin=Math.sin(a*Math.PI/180),project=(x,y,z)=>[255+87*(cos*x-sin*y),198+38*(sin*x+cos*y)-57*z],o=project(0,0,0),u=project(1,.7,0),v=project(1,.7,b);
+ return '<polygon points="'+[[-1.4,-1.4],[1.4,-1.4],[1.4,1.4],[-1.4,1.4]].map(q=>project(...q,0).join(',')).join(' ')+'" fill="#e6eef7" stroke="#8ea7bf"/>'+line(...o,...v,navy,3)+line(...o,...u,green,4)+line(...u,...v,red,3)+txt(o[0]-12,o[1]+18,'0')+txt(v[0],v[1]-8,'y')+txt(u[0],u[1]+20,'ŷ')+txt(u[0]+18,(u[1]+v[1])/2,'e')+txt(255,310,'Green = projection   ·   Orange = residual')
+}
+function chart(){
+let [a,b,c]=args,lesson=lessons[index],fn=curves[index],vs=fn(a,b,c),[label,lo,hi,step]=cfg[0],density=index===2,log=index===9;
+let labels=lesson.slice(11,13),extra='';
+if(index===4)extra='VIF = '+fmt(1/(1-a*a));
+if(index===9)extra='s₁ = '+fmt(S(1+a))+'   ·   s₂ = '+fmt(S(1-a));
+if(index===3)extra='Total MSE = '+fmt(1+vs[0]+vs[1]);
+if(index===13)extra='LAD = 0';
+if(index===18)extra='Matured rows = '+Math.max(0,a-c);
+$('answers').innerHTML=vs.map((v,i)=>'<div>'+labels[i]+'<b>'+fmt(v)+'</b></div>').join('')+(extra?'<p style="width:100%">'+extra+'</p>':'');
+let g='';
+if(index===0){
+let X=260+108*a,Y=135-108*b;
+extra='Intercept gradient = '+fmt(2*b);
+$('answers').insertAdjacentHTML('beforeend','<p style="width:100%">'+extra+'</p>');
+g='<defs><clipPath id="bounds"><rect x="152" y="27" width="324" height="216"/></clipPath><marker id="arr" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path fill="#d26029" d="M0 0L6 3L0 6Z"/></marker></defs><g clip-path="url(#bounds)">';
+for(let i=10;i>0;i--)g+='<circle cx="324.8" cy="135" r="'+(22*i)+'" stroke="#fff" fill="hsl(175 45% '+(46+5*i)+'%)"/>';
+g+='</g>'+line(152,135,476,135,navy,1)+line(260,27,260,243,navy,1)+txt(80,42,'Intercept +1')+txt(123,140,'0')+txt(119,241,'−1')+txt(152,264,'−1')+txt(314,264,'Slope β')+txt(476,264,'2')+txt(325,18,'Minimum at (0.6, 0)')+'<path d="M'+X+' '+Y+' L'+(X*.45+324.8*.55)+' '+(Y*.45+135*.55)+'" stroke="#d26029" stroke-width="3" marker-end="url(#arr)"/><circle cx="'+X+'" cy="'+Y+'" r="5" fill="#142d52"/><circle cx="324.8" cy="135" r="3" fill="white"/>';
+}else if(index===1)g=geometry(a,b);
+else{
+ if(density){lo=-4*b;hi=4*b;label='Estimated mean';step=(hi-lo)/160}
+ let single=[6,13].includes(index),num=Math.min(180,Math.round((hi-lo)/step)),rows=Array.from({length:num+1},(_,i)=>{
+ let q=lo+Math.round(i*(hi-lo)/step/num)*step;
+ let vals=density?vs.map(v=>Math.exp(-q*q/(2*v))/S(2*Math.PI*v)):fn(q,b,c);
+ return [q,...(single?vals.slice(0,1):vals).map(v=>log?Math.log10(v):v)]});
+ let all=rows.flatMap(r=>r.slice(1)).filter(Number.isFinite),low=Math.min(0,...all),high=Math.max(.000001,...all);
+ let X=q=>85+385*(q-lo)/(hi-lo),Y=v=>213-181*(v-low)/(high-low);
+ for(let k=0;k<=3;k++){let v=low+k*(high-low)/3;g+=line(81,Y(v),475,Y(v),'#dce5ee',1)+txt(39,Y(v)+4,fmt(log?10**v:v))}
+ g+=line(82,Y(0),474,Y(0),'#99aec5',1)+txt(85,237,fmt(lo))+txt(470,237,fmt(hi))+txt(275,260,label+(log?' · log y scale':''))+txt(274,17,density?'Sampling density':single?labels[0]:'Green and orange match the values below');
+ if(!density)g+=line(X(a),27,X(a),217,'#a1afc2',1.5);
+ [green,red].forEach((color,i)=>{
+ if(single&&i)return;
+ let pts=rows.filter(r=>Number.isFinite(r[i+1])).map(r=>X(r[0])+','+Y(r[i+1])).join(' ');
+ g+='<polyline points="'+pts+'" stroke="'+color+'" stroke-width="3" fill="none"/>';
+ if(!density&&Number.isFinite(vs[i]))g+='<circle cx="'+X(a)+'" cy="'+Y(log?Math.log10(vs[i]):vs[i])+'" r="5" fill="'+color+'"/>';
+ });
+}
+$('chart').innerHTML='<svg role="img" aria-label="'+lesson[1]+'" viewBox="0 0 510 '+(index===1?320:275)+'">'+g+'</svg>'
+}
+function progress(){
+ $('progress').textContent=studied.size+' / 19 studied';
+ $('toggleL').textContent=studied.has(index)?'Mark for review':'Mark studied';
+ $('completeL').textContent=index===18?'Mark studied & return to start':'Mark studied & continue →';
+ [...$('chapter').options].forEach((o,i)=>o.textContent=(studied.has(i)?'✓ ':'')+String(i+1).padStart(2,'0')+' · '+lessons[i][0]);
+ try{localStorage.setItem('ql.studied.v1',JSON.stringify([...studied]))}catch{}
+}
+function openLesson(i,scroll=true){
+ index=(i+19)%19;let l=lessons[index];$('chapter').selectedIndex=index;
+ $('notes').innerHTML='<div class=tag>'+l[0]+'</div><h2>'+l[1]+'</h2><p>'+l[2]+'</p><hr><h3>Derivation</h3>'+l.slice(3,8).map((v,k)=>k%2?'<div class=math>'+v+'</div>':'<p>'+v+'</p>').join('')+'<hr><h3>At the trading desk</h3><p>'+l[15]+'</p>';
+ $('task').textContent=l[10];$('knobs').innerHTML='';
+ cfg=l[9].split(';').map(r=>r.split(',').map((v,k)=>k?Number(v):v));args=cfg.map(r=>r[4]);
+ cfg.forEach(([name,min,max,step,v],k)=>{let input=slider('knobs',name,v,min,max,step,t=>{args[k]=t;chart()});input.previousElementSibling.textContent=fmt(v);input.addEventListener('input',()=>input.previousElementSibling.textContent=fmt(+input.value))});
+ $('practice').innerHTML='<h2>Interview practice</h2><p>Answer aloud, then expand to check your reasoning.</p>'+[16,18,22].map((k,j)=>'<details><summary>'+(['Core','Follow-up','Advanced'][j])+' · '+l[k]+'</summary><p>'+l[k+1]+'</p></details>').join('')+'<details><summary>Implementation · Python and C++</summary><p>Calculation snippets use the variables in the derivation. Python assumes NumPy as np. C++ uses double for real values, Eigen for matrix operations and C++17. Check rank and denominators before deployment.</p><h3>Python</h3><pre id=pySample></pre><h3>C++</h3><pre id=cppSample></pre></details>';
+ $('pySample').textContent=l[20];$('cppSample').textContent=l[21];
+ chart();progress();if(scroll)$('chapterbar').scrollIntoView({block:'start'})
+}
+lessons.forEach((l,i)=>$('chapter').add(new Option(l[0],i)));
+$('chapter').onchange=e=>openLesson(+e.target.value);
+$('prevL').onclick=()=>openLesson(index-1);$('nextL').onclick=()=>openLesson(index+1);
+$('resetL').onclick=()=>openLesson(index,false);
+$('completeL').onclick=()=>{studied.add(index);openLesson(index+1)};
+$('toggleL').onclick=()=>{if(studied.has(index))studied.delete(index);else studied.add(index);progress()};
+openLesson(0,false)
+})();
 </script></html>
